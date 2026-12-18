@@ -1,0 +1,54 @@
+{
+  "oa_id": "1000000000000000001",
+  "campaign_name": "synthetic-order-and-otp-smoke-batch",
+  "default_mode": "development",
+  "messages": [
+    {
+      "message_type": "otp",
+      "phone": "0900000001",
+      "template_id": "300001",
+      "tracking_id": "trk-otp-20261218-001",
+      "mode": "development",
+      "template_data": {
+        "otp": "482910",
+        "customer_name": "Nguyen Van A",
+        "expire_minutes": "5"
+      }
+    },
+    {
+      "message_type": "order_update",
+      "phone": "+84900000002",
+      "template_id": "300002",
+      "tracking_id": "trk-ord-20261218-002",
+      "template_data": {
+        "customer_name": "Tran Thi B",
+        "order_code": "DH-2026-0001",
+        "status": "Confirmed",
+        "amount": "450,000 VND",
+        "date": "18/12/2026"
+      }
+    },
+    {
+      "message_type": "rating",
+      "phone": "84910000003",
+      "template_id": "300003",
+      "tracking_id": "trk-rat-20261218-003",
+      "template_data": {
+        "customer_name": "Le Van C",
+        "order_code": "DH-2026-0002",
+        "note": "Please rate your delivery experience."
+      }
+    },
+    {
+      "message_type": "post_purchase",
+      "phone": "098 000 0004",
+      "template_id": "300004",
+      "tracking_id": "trk-care-20261218-004",
+      "template_data": {
+        "customer_name": "Pham Thi D",
+        "order_code": "DH-2026-0003",
+        "note": "Thank you for your order. Care guide is attached in OA."
+      }
+    }
+  ]
+}

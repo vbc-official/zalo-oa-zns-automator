@@ -1,0 +1,22 @@
+{
+  "name": "zalo-oa-zns-automator",
+  "version": "1.0.0",
+  "description": "Zalo Official Account OA v3 and ZNS toolkit: validate ZNS batch payloads, normalize VN phones, estimate VND quota costs, build OA v3 JSON, and verify SHA-256 webhook signatures.",
+  "author": {
+    "name": "VBC"
+  },
+  "license": "MIT",
+  "repository": "https://github.com/vbc-official/zalo-oa-zns-automator",
+  "keywords": [
+    "zalo",
+    "zalo-oa",
+    "zns",
+    "vietnam",
+    "webhook",
+    "messaging",
+    "automation"
+  ],
+  "skills": [
+    "./skills/zalo-oa-zns-automator"
+  ]
+}

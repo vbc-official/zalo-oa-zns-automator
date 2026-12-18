@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-label="Zalo OA and ZNS Automator">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0068FF"/>
+      <stop offset="100%" stop-color="#0044B8"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#38BDF8"/>
+      <stop offset="100%" stop-color="#10B981"/>
+    </linearGradient>
+  </defs>
+  <rect x="8" y="8" width="112" height="112" rx="26" fill="url(#bg)"/>
+  <path d="M32 38h64c6.6 0 12 5.4 12 12v28c0 6.6-5.4 12-12 12H58l-16 14v-14H32c-6.6 0-12-5.4-12-12V50c0-6.6 5.4-12 12-12z" fill="#FFFFFF" opacity="0.96"/>
+  <path d="M36 52h24l-24 22h24" fill="none" stroke="#0068FF" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="84" cy="63" r="14" fill="url(#accent)"/>
+  <path d="M77.5 63.5l4.2 4.2 8.8-8.8" fill="none" stroke="#FFFFFF" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
