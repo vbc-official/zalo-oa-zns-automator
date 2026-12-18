@@ -55,3 +55,6 @@ bash scripts/run_zalo_zns.sh templates/sample-zns-batch.json
 - `references/`: Tài liệu tham khảo endpoint Zalo OA v3 và quy tắc kiểm định template ZNS.
 - `templates/`: File JSON lô ZNS mẫu và kế hoạch hạn mức chiến dịch HTML.
 - `scripts/`: Các tiện ích thuần Python 3.12, Node.js 26 TypeScript/JavaScript, Bash và PowerShell.
+
+## Hệ sinh thái AI Skill VBC
+- Khám phá và cài đặt nhanh toàn bộ **1.166+ AI Skill** của VBC tại: [vbc-skill-cli](https://github.com/vbc-official/vbc-skill-cli)
