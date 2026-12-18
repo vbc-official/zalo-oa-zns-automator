@@ -1,44 +1,44 @@
 # zalo-oa-zns-automator
 
-Zero-dependency toolkit for Zalo Official Account (OA) v3 messaging and Zalo Notification Service (ZNS) template automation.
+Bộ công cụ không phụ thuộc thư viện ngoài phục vụ gửi tin nhắn Zalo Official Account (OA) v3 và tự động hóa mẫu tin Zalo Notification Service (ZNS).
 
-## Capabilities
+## Tính năng chính
 
-1. **ZNS Template & Batch Validation (`scripts/zns_validator.py`)**
-   - Normalizes Vietnam mobile numbers (`090...`, `+8490...`, `8490...`) to `84xxxxxxxxx`.
-   - Validates `template_id`, `template_data` parameter character limits, `tracking_id`, and `mode: "development"`.
-   - Estimates ZNS quota and VND cost per message type (`otp`, `order_update`, `rating`, `post_purchase`).
-   - Validates Zalo OA v3 CS, Transaction, and Promotion message payloads.
+1. **Kiểm tra mẫu tin và lô gửi ZNS (`scripts/zns_validator.py`)**
+   - Chuẩn hóa số điện thoại di động Việt Nam (`090...`, `+8490...`, `8490...`) về định dạng chuẩn `84xxxxxxxxx`.
+   - Kiểm tra `template_id`, giới hạn ký tự tham số trong `template_data`, `tracking_id` và chế độ thử nghiệm `mode: "development"`.
+   - Dự toán hạn mức (quota) và chi phí VND cho từng loại tin nhắn ZNS (`otp`, `order_update`, `rating`, `post_purchase`).
+   - Kiểm tra tính hợp lệ của payload tin nhắn Zalo OA v3 loại Tư vấn (`cs`), Giao dịch (`transaction`) và Truyền thông (`promotion`).
 
-2. **OA v3 & ZNS Payload Builder (`scripts/oa_payload_builder.ts`)**
-   - Native Node.js 26 TypeScript CLI (type-stripping compatible, zero dependencies).
-   - Generates ready-to-send OA v3 (`cs`, `transaction`, `promotion`) and ZNS (`/message/template`) JSON requests.
+2. **Trình tạo Payload OA v3 và ZNS (`scripts/oa_payload_builder.ts`)**
+   - Công cụ CLI Node.js 26 TypeScript gốc (tương thích type-stripping, không phụ thuộc thư viện ngoài).
+   - Tạo sẵn request JSON cho OA v3 (`cs`, `transaction`, `promotion`) và ZNS (`/message/template`).
 
-3. **Webhook Signature Verification (`scripts/webhook_verifier.js`)**
-   - Constant-time verification of `X-ZEvent-Signature` (`mac=` SHA-256 and `sha256=` HMAC).
-   - Classifies Zalo OA webhook events (`user_send_text`, `follow`, `unfollow`, `user_received_message`, `user_feedback`).
+3. **Xác thực chữ ký Webhook (`scripts/webhook_verifier.js`)**
+   - Xác thực theo thời gian hằng số (constant-time) cho header `X-ZEvent-Signature` (`mac=` SHA-256 và `sha256=` HMAC).
+   - Phân loại sự kiện webhook Zalo OA (`user_send_text`, `follow`, `unfollow`, `user_received_message`, `user_feedback`).
 
-## Quickstart
+## Hướng dẫn nhanh
 
-Validate the synthetic ZNS batch and estimate VND cost:
+Kiểm tra lô tin ZNS mẫu và dự toán chi phí VND:
 
 ```bash
 python scripts/zns_validator.py templates/sample-zns-batch.json
 ```
 
-Build an OA v3 transaction payload:
+Tạo payload tin nhắn giao dịch OA v3:
 
 ```bash
 node scripts/oa_payload_builder.ts --type transaction --order-code DH-2026-0001
 ```
 
-Run the webhook signature verifier self-test:
+Chạy tự kiểm tra xác thực chữ ký webhook:
 
 ```bash
 node scripts/webhook_verifier.js --self-test
 ```
 
-Run all checks via Bash or PowerShell:
+Chạy toàn bộ kiểm tra qua Bash hoặc PowerShell:
 
 ```bash
 bash scripts/run_zalo_zns.sh templates/sample-zns-batch.json
@@ -48,10 +48,10 @@ bash scripts/run_zalo_zns.sh templates/sample-zns-batch.json
 .\scripts\Invoke-ZaloZns.ps1 -BatchFile .\templates\sample-zns-batch.json
 ```
 
-## Repository Layout
+## Cấu trúc thư mục
 
-- `plugin.json`: Plugin manifest for `zalo-oa-zns-automator`.
-- `SKILL.md` and `skills/zalo-oa-zns-automator/SKILL.md`: Agent skill instructions.
-- `references/`: Zalo OA v3 endpoint and ZNS template validation references.
-- `templates/`: Synthetic ZNS batch JSON and HTML campaign quota plan.
-- `scripts/`: Pure Python 3.12, Node.js 26 TypeScript/JavaScript, Bash, and PowerShell utilities.
+- `plugin.json`: File khai báo plugin `zalo-oa-zns-automator`.
+- `SKILL.md` và `skills/zalo-oa-zns-automator/SKILL.md`: Hướng dẫn skill cho AI agent.
+- `references/`: Tài liệu tham khảo endpoint Zalo OA v3 và quy tắc kiểm định template ZNS.
+- `templates/`: File JSON lô ZNS mẫu và kế hoạch hạn mức chiến dịch HTML.
+- `scripts/`: Các tiện ích thuần Python 3.12, Node.js 26 TypeScript/JavaScript, Bash và PowerShell.

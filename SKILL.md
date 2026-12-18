@@ -1,26 +1,26 @@
 ---
 name: zalo-oa-zns-automator
-description: Trigger when working with Zalo Official Account (OA) v3 messaging, Zalo Notification Service (ZNS) templates, Vietnam phone normalization (84xxxxxxxxx), ZNS VND quota/cost estimation, or Zalo webhook X-ZEvent-Signature SHA-256 verification.
+description: Kích hoạt khi làm việc với tin nhắn Zalo Official Account (OA) v3, mẫu tin Zalo Notification Service (ZNS), chuẩn hóa số điện thoại Việt Nam (84xxxxxxxxx), dự toán hạn mức/chi phí ZNS theo VND hoặc xác thực chữ ký SHA-256 X-ZEvent-Signature trên webhook Zalo.
 ---
 
-# Zalo OA v3 & ZNS Automator
+# Tự động hóa Zalo OA v3 & ZNS (`zalo-oa-zns-automator`)
 
-Use this skill to validate ZNS template batches, normalize Vietnam mobile numbers, estimate ZNS VND costs, build Zalo OA v3 message payloads, and verify Zalo webhook signatures with zero external dependencies.
+Sử dụng skill này để kiểm tra lô gửi template ZNS, chuẩn hóa số điện thoại Việt Nam, dự toán chi phí ZNS bằng VND, tạo payload tin nhắn Zalo OA v3 và xác thực chữ ký webhook Zalo không cần thư viện ngoài.
 
-## Workflow
+## Quy trình thực hiện
 
-1. **Validate ZNS Batches & Estimate VND Cost**
-   - Run `python scripts/zns_validator.py templates/sample-zns-batch.json` (or target batch JSON).
-   - Confirm all phone numbers normalize to `84xxxxxxxxx`, `template_data` values respect max character limits, and `mode: "development"` items are excluded from billable VND totals.
+1. **Kiểm tra lô ZNS và Dự toán chi phí VND**
+   - Chạy `python scripts/zns_validator.py templates/sample-zns-batch.json` (hoặc file JSON lô ZNS mục tiêu).
+   - Xác nhận toàn bộ số điện thoại được chuẩn hóa về `84xxxxxxxxx`, giá trị trong `template_data` tuân thủ giới hạn ký tự tối đa và các mục có `mode: "development"` được loại trừ khỏi tổng chi phí VND tính phí.
 
-2. **Build OA v3 or ZNS Request Payloads**
-   - Run `node scripts/oa_payload_builder.ts --type <cs|transaction|promotion|zns>` with `--user-id`, `--phone`, `--template-id`, `--order-code`, and `--mode`.
-   - Use `references/zalo-oa-v3-endpoints.md` and `references/zns-template-rules.md` for endpoint URLs, attachment schemas, and parameter limits.
+2. **Tạo Payload yêu cầu OA v3 hoặc ZNS**
+   - Chạy `node scripts/oa_payload_builder.ts --type <cs|transaction|promotion|zns>` kèm `--user-id`, `--phone`, `--template-id`, `--order-code` và `--mode`.
+   - Tham khảo `references/zalo-oa-v3-endpoints.md` và `references/zns-template-rules.md` để xem URL endpoint, cấu trúc attachment và giới hạn tham số.
 
-3. **Verify Zalo Webhook Signatures**
-   - Run `node scripts/webhook_verifier.js --body '<json>' --signature 'mac=<hex>' --app-id <id> --timestamp <ts> --secret <secret>`.
-   - Use `node scripts/webhook_verifier.js --self-test` to verify local SHA-256 constant-time validation.
+3. **Xác thực chữ ký Webhook Zalo**
+   - Chạy `node scripts/webhook_verifier.js --body '<json>' --signature 'mac=<hex>' --app-id <id> --timestamp <ts> --secret <secret>`.
+   - Dùng `node scripts/webhook_verifier.js --self-test` để kiểm tra cục bộ cơ chế xác thực SHA-256 theo thời gian hằng số.
 
-4. **Safety & Privacy Rules**
-   - Never commit real customer phone numbers, real OA IDs, or production `access_token` / `app_secret` values.
-   - Always test new ZNS templates with `"mode": "development"` before switching to production.
+4. **Quy tắc an toàn và bảo mật**
+   - Tuyệt đối không commit số điện thoại khách hàng thật, OA ID thật hoặc giá trị `access_token` / `app_secret` môi trường production.
+   - Luôn kiểm thử mẫu ZNS mới với `"mode": "development"` trước khi chuyển sang gửi thật trên production.

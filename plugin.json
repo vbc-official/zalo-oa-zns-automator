@@ -1,9 +1,10 @@
 {
   "name": "zalo-oa-zns-automator",
+  "displayName": "Tự động hóa Zalo Official Account (OA v3) & ZNS",
   "version": "1.0.0",
-  "description": "Zalo Official Account OA v3 and ZNS toolkit: validate ZNS batch payloads, normalize VN phones, estimate VND quota costs, build OA v3 JSON, and verify SHA-256 webhook signatures.",
+  "description": "Tự động hóa Zalo OA v3 và ZNS: kiểm tra template ZNS, chuẩn hóa SĐT 84xxxxxxxxx, dự toán chi phí VND, tạo payload JSON OA v3 và xác thực chữ ký webhook X-ZEvent-Signature SHA-256.",
   "author": {
-    "name": "VBC"
+    "name": "Cộng đồng Doanh nghiệp Việt Nam (VBC)"
   },
   "license": "MIT",
   "repository": "https://github.com/vbc-official/zalo-oa-zns-automator",
